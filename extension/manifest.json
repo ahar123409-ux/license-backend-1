@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "FocusPluz Billing",
+  "version": "1.0.0",
+  "description": "Chrome extension example for Paddle Billing v2 transaction checkout.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://your-backend.com/*"
+  ]
+}

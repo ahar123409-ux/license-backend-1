@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choose a Plan</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 1rem;
+        width: 18rem;
+        font-family: Arial, sans-serif;
+      }
+
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 0.75rem;
+        padding: 0.875rem 1rem;
+        font: inherit;
+        background: #0f172a;
+        color: #ffffff;
+        cursor: pointer;
+      }
+
+      .button-stack {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      p {
+        margin: 0.75rem 0 0;
+        color: #475569;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="button-stack">
+      <button id="buyLifetime" type="button">Buy Lifetime</button>
+      <button id="buyYearly" type="button">Buy Yearly</button>
+    </div>
+    <p id="status">Choose a plan to open Paddle checkout.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>

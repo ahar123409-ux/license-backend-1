@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusPluz Checkout</title>
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f4f6fb;
+        color: #1f2937;
+      }
+
+      main {
+        width: min(32rem, calc(100vw - 2rem));
+        padding: 2rem;
+        border-radius: 1rem;
+        background: #ffffff;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 1.5rem;
+      }
+
+      p {
+        margin: 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Opening checkout</h1>
+      <p id="status">Preparing your secure Paddle checkout...</p>
+    </main>
+
+    <script>
+      const payConfig = __PADDLE_PAY_CONFIG__;
+
+      const statusElement = document.getElementById("status");
+      const params = new URLSearchParams(window.location.search);
+      const txn = params.get("_ptxn");
+
+      function setStatus(message) {
+        statusElement.textContent = message;
+      }
+
+      try {
+        if (!txn) {
+          setStatus("Missing _ptxn in the URL.");
+        } else if (!payConfig.clientToken) {
+          setStatus("PADDLE_CLIENT_TOKEN is not configured.");
+        } else {
+          if (payConfig.environment === "sandbox") {
+            Paddle.Environment.set("sandbox");
+          }
+
+          Paddle.Initialize({
+            token: payConfig.clientToken,
+          });
+
+          setStatus("Checkout is opening now...");
+          Paddle.Checkout.open({ transactionId: txn });
+        }
+      } catch (error) {
+        setStatus(`Checkout failed to open: ${error.message}`);
+      }
+    </script>
+  </body>
+</html>
